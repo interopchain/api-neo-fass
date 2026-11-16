@@ -1,0 +1,86 @@
+{
+    "resourceType": "Composition",
+    "id": "registro-atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRRegistroAtendimentoClinico"
+        ]
+    },
+    "status": "final",
+    "type": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoDocumento",
+                "code": "RAC"
+            }
+        ],
+        "display": "Registro de Atendimento Clínico"
+    },
+    "category": [
+        {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRModalidadeAssistencial",
+                    "code": "01",
+                    "display": "Atenção Básica"
+                }
+            ]
+        }
+    ],
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "date": "2026-10-30T09:00:00-03:00",
+    "author": [
+        {
+            "identifier": {
+                "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                "value": "7320795"
+            }
+        }
+    ],
+    "title": "Registro de atendimento clínico",
+    "section": [
+        {
+            "title": "Atendimento",
+            "entry": [
+                {
+                    "reference": "Encounter/atendimento-001"
+                }
+            ]
+        },
+        {
+            "title": "Diagnóstico",
+            "entry": [
+                {
+                    "reference": "Condition/diagnostico-001"
+                }
+            ]
+        },
+        {
+            "title": "Procedimentos realizados",
+            "entry": [
+                {
+                    "reference": "Procedure/procedimento-001"
+                }
+            ]
+        },
+        {
+            "title": "Medidas observadas",
+            "entry": [
+                {
+                    "reference": "Observation/glicemia-capilar-001"
+                },
+                {
+                    "reference": "Observation/pressao-arterial-sistolica-001"
+                },
+                {
+                    "reference": "Observation/pressao-arterial-diastolica-001"
+                }
+            ]
+        }
+    ]
+}

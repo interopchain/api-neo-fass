@@ -1,0 +1,77 @@
+{
+    "resourceType": "Encounter",
+    "id": "atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRContatoAssistencial-1.0"
+        ]
+    },
+    "status": "finished",
+    "class": {
+        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRModalidadeAssistencial",
+        "code": "01",
+        "display": "Atenção Básica"
+    },
+    "priority": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCaraterAtendimento",
+                "code": "01",
+                "display": "Eletivo"
+            }
+        ]
+    },
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "period": {
+        "start": "2026-10-30T09:00:00-03:00",
+        "end": "2026-10-30T09:30:00-03:00"
+    },
+    "diagnosis": [
+        {
+            "condition": {
+                "reference": "Condition/diagnostico-001"
+            },
+            "use": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRProblemaDiagnostico",
+                        "code": "O24.3",
+                        "display": "Diabetes mellitus pré-existente, não especificado"
+                    }
+                ]
+            },
+            "rank": 1
+        }
+    ],
+    "hospitalization": {
+        "admitSource": {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRProcedencia",
+                    "code": "99",
+                    "display": "Informação ausente no modelo de origem"
+                }
+            ]
+        },
+        "dischargeDisposition": {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRMotivoDesfecho",
+                    "code": "03",
+                    "display": "encaminhamento"
+                }
+            ]
+        }
+    },
+    "serviceProvider": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+            "value": "7320795"
+        }
+    }
+}

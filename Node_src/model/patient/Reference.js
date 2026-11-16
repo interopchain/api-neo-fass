@@ -1,22 +1,27 @@
 const mongoose = require('mongoose');
 const Identifier = require('./Identifier');
+
 module.exports = new mongoose.Schema(
   {
     reference: {
       type: String,
-      default: void 0,
+      default: undefined,
     },
     type: {
       type: String,
-      default: void 0,
+      default: undefined,
     },
     identifier: {
       type: Identifier,
-      default: void 0,
+      default: undefined,
     },
     display: {
       type: String,
-      default: void 0,
+      default: undefined,
+    },
+    extension: {
+      type: [mongoose.Schema.Types.Mixed],
+      default: undefined,
     },
   },
   {

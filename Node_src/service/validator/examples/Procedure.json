@@ -1,0 +1,74 @@
+{
+    "resourceType": "Procedure",
+    "id": "procedimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRProcedimentoRealizado-1.0"
+        ]
+    },
+    "identifier": [
+        {
+            "type": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoIdentificador",
+                        "code": "AUTH"
+                    }
+                ]
+            },
+            "value": "462921313170263"
+        }
+    ],
+    "status": "completed",
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "code": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTabelaSUS",
+                "code": "0301010064"
+            }
+        ]
+    },
+    "performedDateTime": "2026-10-30",
+    "performer": [
+        {
+            "function": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCBO",
+                        "code": "223505"
+                    }
+                ]
+            },
+            "actor": {
+                "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRLotacaoProfissional-1.0",
+                    "value": "815113499149874-3191384"
+                }
+            },
+            "onBehalfOf": {
+                "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                    "value": "7320795"
+                }
+            },
+            "extension": [
+                {
+                    "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIdentificacaoEquipe-1.0",
+                    "valueInteger": 2
+                }
+            ]
+        }
+    ],
+    "extension": [
+        {
+            "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRQuantidade-1.0",
+            "valuePositiveInt": 23
+        }
+    ]
+}

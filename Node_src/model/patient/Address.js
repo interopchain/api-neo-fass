@@ -26,6 +26,10 @@ module.exports = new mongoose.Schema(
       type: String,
       default: void 0,
     },
+    text: {
+      type: String,
+      default: void 0,
+    },
     postalCode: {
       type: String,
       default: void 0,

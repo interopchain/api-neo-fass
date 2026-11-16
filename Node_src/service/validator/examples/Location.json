@@ -1,0 +1,12 @@
+{
+    "resourceType": "Location",
+    "id": "local-atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRLocalAtendimento-1.0"
+        ]
+    },
+    "status": "active",
+    "name": " Estabelecimento de saúde",
+    "mode": "kind"
+}

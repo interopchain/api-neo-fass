@@ -1,0 +1,51 @@
+{
+    "resourceType": "Observation",
+    "id": "glicemia-capilar-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRMedidaObservada"
+        ]
+    },
+    "status": "final",
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "effectiveDateTime": "2026-10-30T09:00:00-03:00",
+    "code": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTabelaSUS",
+                "code": "0214010015",
+                "display": "GLICEMIA CAPILAR"
+            }
+        ],
+        "text": "Glicemia Capilar"
+    },
+    "valueQuantity": {
+        "value": 118,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+    },
+    "bodySite": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRLocalAfericao",
+                "code": "9",
+                "display": "Dedo da mão"
+            }
+        ]
+    },
+    "method": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRPosicaoIndividuo",
+                "code": "2",
+                "display": "Sentado"
+            }
+        ]
+    }
+}

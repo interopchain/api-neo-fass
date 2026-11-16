@@ -1,0 +1,51 @@
+{
+    "resourceType": "Observation",
+    "id": "pressao-arterial-sistolica-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRMedidaObservada"
+        ]
+    },
+    "status": "final",
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "effectiveDateTime": "2026-10-30T09:00:00-03:00",
+    "code": {
+        "coding": [
+            {
+                "system": "http://loinc.org",
+                "code": "8480-6",
+                "display": "Pressão Arterial Sistólica"
+            }
+        ],
+        "text": "Pressão Arterial Sistólica"
+    },
+    "valueQuantity": {
+        "value": 120,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+    },
+    "bodySite": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRLocalAfericao",
+                "code": "6",
+                "display": "Pulso esquerdo"
+            }
+        ]
+    },
+    "method": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRPosicaoIndividuo",
+                "code": "2",
+                "display": "Sentado"
+            }
+        ]
+    }
+}
