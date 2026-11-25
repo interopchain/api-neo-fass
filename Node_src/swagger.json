@@ -18,6 +18,26 @@
     {
       "name": "Patient",
       "description": "API para recursos do tipo Patient"
+    },
+    {
+      "name": "Procedure",
+      "description": "API para recursos do tipo Procedure"
+    },
+    {
+      "name": "Composition",
+      "description": "API para recursos do tipo Composition"
+    },
+    {
+      "name": "Location",
+      "description": "API para recursos do tipo Location"
+    },
+    {
+      "name": "Encounter",
+      "description": "API para recursos do tipo Encounter"
+    },
+    {
+      "name": "Condition",
+      "description": "API para recursos do tipo Condition"
     }
   ],
   "schemes": [
@@ -54,7 +74,6 @@
         "responses": {
           "201": {
             "description": "Bearer token"
-            
           }
         }
       }
@@ -578,6 +597,542 @@
         }
       }
     },
+    "/Procedure": {
+      "post": {
+        "tags": [
+          "Procedure"
+        ],
+        "summary": "Cria um novo Procedure Resource",
+        "description": "Cria um novo Procedure Resource",
+        "parameters": [
+          {
+            "name": "Procedure",
+            "in": "body",
+            "description": "Procedure Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Procedure"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "SMART Auth Token",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Novo Procedure criado",
+            "schema": {
+              "$ref": "#/definitions/Procedure"
+            }
+          }
+        }
+      }
+    },
+    "/Procedure/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ID Procedure Resource",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "SMART Auth Token",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Procedure"
+        ],
+        "summary": "Busca Procedure por ID",
+        "responses": {
+          "200": {
+            "description": "Procedure",
+            "schema": {
+              "$ref": "#/definitions/Procedure"
+            }
+          },
+          "404": {
+            "description": "Procedure not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Procedure"
+        ],
+        "summary": "Atualiza Procedure Resource",
+        "parameters": [
+          {
+            "name": "Procedure",
+            "in": "body",
+            "description": "Procedure Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Procedure"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Procedure atualizado",
+            "schema": {
+              "$ref": "#/definitions/Procedure"
+            }
+          },
+          "404": {
+            "description": "Procedure not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Procedure"
+        ],
+        "summary": "Deleta Procedure por ID",
+        "responses": {
+          "200": {
+            "description": "Procedure deletado"
+          },
+          "404": {
+            "description": "Procedure not found"
+          }
+        }
+      }
+    },
+    "/Composition": {
+      "post": {
+        "tags": [
+          "Composition"
+        ],
+        "summary": "Cria um novo Composition Resource",
+        "parameters": [
+          {
+            "name": "Composition",
+            "in": "body",
+            "description": "Composition Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Composition"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "SMART Auth Token",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Novo Composition criado",
+            "schema": {
+              "$ref": "#/definitions/Composition"
+            }
+          }
+        }
+      }
+    },
+    "/Composition/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ID Composition Resource",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "SMART Auth Token",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Composition"
+        ],
+        "summary": "Busca Composition por ID",
+        "responses": {
+          "200": {
+            "description": "Composition",
+            "schema": {
+              "$ref": "#/definitions/Composition"
+            }
+          },
+          "404": {
+            "description": "Composition not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Composition"
+        ],
+        "summary": "Atualiza Composition Resource",
+        "parameters": [
+          {
+            "name": "Composition",
+            "in": "body",
+            "description": "Composition Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Composition"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Composition atualizado",
+            "schema": {
+              "$ref": "#/definitions/Composition"
+            }
+          },
+          "404": {
+            "description": "Composition not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Composition"
+        ],
+        "summary": "Deleta Composition por ID",
+        "responses": {
+          "200": {
+            "description": "Composition deletado"
+          },
+          "404": {
+            "description": "Composition not found"
+          }
+        }
+      }
+    },
+    "/Location": {
+      "post": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Cria um novo Location Resource",
+        "parameters": [
+          {
+            "name": "Location",
+            "in": "body",
+            "description": "Location Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "SMART Auth Token",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Novo Location criado",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        }
+      }
+    },
+    "/Location/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ID Location Resource",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "SMART Auth Token",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Busca Location por ID",
+        "responses": {
+          "200": {
+            "description": "Location",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "404": {
+            "description": "Location not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Atualiza Location Resource",
+        "parameters": [
+          {
+            "name": "Location",
+            "in": "body",
+            "description": "Location Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Location atualizado",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "404": {
+            "description": "Location not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Deleta Location por ID",
+        "responses": {
+          "200": {
+            "description": "Location deletado"
+          },
+          "404": {
+            "description": "Location not found"
+          }
+        }
+      }
+    },
+    "/Encounter": {
+      "post": {
+        "tags": [
+          "Encounter"
+        ],
+        "summary": "Cria um novo Encounter Resource",
+        "parameters": [
+          {
+            "name": "Encounter",
+            "in": "body",
+            "description": "Encounter Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Encounter"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "SMART Auth Token",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Novo Encounter criado",
+            "schema": {
+              "$ref": "#/definitions/Encounter"
+            }
+          }
+        }
+      }
+    },
+    "/Encounter/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ID Encounter Resource",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "SMART Auth Token",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Encounter"
+        ],
+        "summary": "Busca Encounter por ID",
+        "responses": {
+          "200": {
+            "description": "Encounter",
+            "schema": {
+              "$ref": "#/definitions/Encounter"
+            }
+          },
+          "404": {
+            "description": "Encounter not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Encounter"
+        ],
+        "summary": "Atualiza Encounter Resource",
+        "parameters": [
+          {
+            "name": "Encounter",
+            "in": "body",
+            "description": "Encounter Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Encounter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Encounter atualizado",
+            "schema": {
+              "$ref": "#/definitions/Encounter"
+            }
+          },
+          "404": {
+            "description": "Encounter not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Encounter"
+        ],
+        "summary": "Deleta Encounter por ID",
+        "responses": {
+          "200": {
+            "description": "Encounter deletado"
+          },
+          "404": {
+            "description": "Encounter not found"
+          }
+        }
+      }
+    },
+    "/Condition": {
+      "post": {
+        "tags": [
+          "Condition"
+        ],
+        "summary": "Cria um novo Condition Resource",
+        "parameters": [
+          {
+            "name": "Condition",
+            "in": "body",
+            "description": "Condition Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Condition"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "SMART Auth Token",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Novo Condition criado",
+            "schema": {
+              "$ref": "#/definitions/Condition"
+            }
+          }
+        }
+      }
+    },
+    "/Condition/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ID Condition Resource",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "SMART Auth Token",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Condition"
+        ],
+        "summary": "Busca Condition por ID",
+        "responses": {
+          "200": {
+            "description": "Condition",
+            "schema": {
+              "$ref": "#/definitions/Condition"
+            }
+          },
+          "404": {
+            "description": "Condition not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Condition"
+        ],
+        "summary": "Atualiza Condition Resource",
+        "parameters": [
+          {
+            "name": "Condition",
+            "in": "body",
+            "description": "Condition Resource Request",
+            "schema": {
+              "$ref": "#/definitions/Condition"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Condition atualizado",
+            "schema": {
+              "$ref": "#/definitions/Condition"
+            }
+          },
+          "404": {
+            "description": "Condition not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Condition"
+        ],
+        "summary": "Deleta Condition por ID",
+        "responses": {
+          "200": {
+            "description": "Condition deletado"
+          },
+          "404": {
+            "description": "Condition not found"
+          }
+        }
+      }
+    },
     "/Bundle": {
       "post": {
         "tags": [
@@ -723,6 +1278,71 @@
         }
       }
     },
+    "Procedure": {
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Procedure"
+          ]
+        }
+      }
+    },
+    "Composition": {
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Composition"
+          ]
+        }
+      }
+    },
+    "Location": {
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Location"
+          ]
+        }
+      }
+    },
+    "Encounter": {
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Encounter"
+          ]
+        }
+      }
+    },
+    "Condition": {
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Condition"
+          ]
+        }
+      }
+    },
     "Bundle": {
       "required": [
         "resourceType"
@@ -740,7 +1360,10 @@
       "properties": {
         "grant_type": {
           "type": "string",
-          "enum": ["authorization_code", "client_credentials"]
+          "enum": [
+            "authorization_code",
+            "client_credentials"
+          ]
         },
         "client_id": {
           "type": "string",

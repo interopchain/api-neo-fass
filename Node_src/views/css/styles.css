@@ -6,7 +6,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #143d59,rgb(132, 234, 252));
+  background: linear-gradient(135deg, #285914, rgb(152, 252, 132));
   background-attachment: fixed;
   display: flex;
   justify-content: center;
@@ -15,7 +15,7 @@ body {
 }
 
 .container {
-  background:rgba(252, 252, 255, 0.4);
+  background: rgba(252, 252, 255, 0.4);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
@@ -45,7 +45,7 @@ body {
 }
 
 .card {
-  background:rgba(252, 252, 255, 0.4);
+  background: rgba(252, 252, 255, 0.4);
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -81,17 +81,18 @@ body {
 }
 
 .btn.primary {
-  background: #3b82f6;
+  background: #048308;
   color: white;
 }
 
 .btn.primary:hover {
-  background: #2563eb;
+  background: #4deb25;
 }
 
 .btn.disabled {
   background: #ccc;
   color: gray;
+
   &:hover {
     background: #ccc;
   }
@@ -106,23 +107,23 @@ body {
 }
 
 .logo {
-  width: 50%;
+  width: 20%;
   height: auto;
-  background: #143d59;
-  border-radius: 50%;
+  background: #14592c;
+  border-radius: 10%;
   padding: 1rem;
   display: inline-block;
   margin-bottom: 1rem;
-  
+
 }
 
-.form-container > span {
+.form-container>span {
   font-size: 1.875rem;
   color: #141516
 }
 
 .form-container input[type="submit"] {
-  background: #143d59;
+  background: #145928;
   color: #FFFFFF;
   text-transform: uppercase;
   border-radius: 0.5rem;
@@ -139,8 +140,7 @@ body {
   transition: 0.2s;
 }
 
-.form-input {
-}
+.form-input {}
 
 .form-input label {
   font-size: 15px;
@@ -162,7 +162,7 @@ body {
 
 .form-input input:focus {
   background: rgba(255, 255, 255, 1);
-  border: 1px solid #143d59;
+  border: 1px solid #195914;
   transition: 0.2s;
 }
 
@@ -184,7 +184,7 @@ body {
 
 .form-input select:focus {
   background: rgba(255, 255, 255, 1);
-  border: 1px solid #143d59;
+  border: 1px solid #155914;
   transition: 0.2s;
 }
 
@@ -222,5 +222,5 @@ body {
 }
 
 .scope-list li strong {
-  color: #143d59;
+  color: #145917;
 }

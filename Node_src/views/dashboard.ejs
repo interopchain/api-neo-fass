@@ -1,5 +1,6 @@
 <html>
-    <%- include('partials/head') %>
+<%- include('partials/head') %>
+
     <body>
         <div class="container dashboard">
             <header>
@@ -9,8 +10,11 @@
             <section class="card">
                 <h2>Autenticação</h2>
                 <div class="button-group">
-                    <a class="btn primary" href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=patient%2F*.rs&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login</a>
-                    <a class="btn primary" href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=user%2F*.crudsh&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login (Médico)</a>
+                    <a class="btn primary"
+                        href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=patient%2F*.rs&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login</a>
+                    <a class="btn primary"
+                        href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=user%2F*.crudsh&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login
+                        (Profissional de Saúde)</a>
                     <a class="btn" href="auth/signup">Registrar usuários</a>
                     <a class="btn" href="auth/device">Registrar dispositivos</a>
                     <a class="btn disabled" href="#">Gerenciar usuários</a>
@@ -28,4 +32,5 @@
             </section>
         </div>
     </body>
+
 </html>
