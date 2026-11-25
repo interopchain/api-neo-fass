@@ -99,7 +99,7 @@ class AuthController {
         message: 'Usuário registrado com sucesso!',
       };
 
-      res.redirect('/biofass/message');
+      res.redirect('/biofass-rnds/message');
     } catch (e) {
       console.error('Error on signup:', e.message);
 
@@ -107,7 +107,7 @@ class AuthController {
         message: 'Registro de usuário falhou: ' + error.message,
       };
 
-      res.redirect('/biofass/message');
+      res.redirect('/biofass-rnds/message');
     }
   }
 
@@ -126,7 +126,7 @@ class AuthController {
         client_secret: result.client_secret,
       };
 
-      res.redirect('/biofass/message');
+      res.redirect('/biofass-rnds/message');
     } catch (error) {
       console.error('Error on device registration:', error.message);
 
@@ -134,7 +134,7 @@ class AuthController {
         message: 'Registro de dispositivo falhou: ' + error.message,
       };
 
-      res.redirect('/biofass/message');
+      res.redirect('/biofass-rnds/message');
     }
   }
 }

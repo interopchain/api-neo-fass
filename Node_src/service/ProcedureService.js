@@ -1,4 +1,4 @@
-const ProcedureSchema = require('../model/Procedure/Procedure');
+const ProcedureSchema = require('../model/procedure/procedure');
 const PatientService = require('./PatientService');
 const BRProcedimentoRealizadoValidator = require('./validator/profiles/BRProcedimentoRealizadoValidator');
 const mongoose = require('mongoose');

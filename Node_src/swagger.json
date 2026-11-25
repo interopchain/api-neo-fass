@@ -5,7 +5,7 @@
     "title": "neoFASS-ECG",
     "description": "API para persistência de ECGs na nuvem"
   },
-  "basePath": "/biofass",
+  "basePath": "/biofass-rnds",
   "tags": [
     {
       "name": "Auth",
@@ -748,7 +748,7 @@
         },
         "redirect_uri": {
           "type": "string",
-          "example": "/biofass/api-docs"
+          "example": "/biofass-rnds/api-docs"
         },
         "scope": {
           "type": "string",

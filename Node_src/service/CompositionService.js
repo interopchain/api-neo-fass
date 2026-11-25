@@ -1,4 +1,4 @@
-const CompositionSchema = require('../model/Composition/Composition');
+const CompositionSchema = require('../model/composition/composition');
 const PatientService = require('./PatientService');
 const mongoose = require('mongoose');
 const BRRegistroAtendimentoClinicoValidator = require('./validator/profiles/BRRegistroAtendimentoClinicoValidator');

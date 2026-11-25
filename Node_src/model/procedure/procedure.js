@@ -5,7 +5,7 @@ const Reference = require('../observation/Reference');
 const CodeableConcept = require('../observation/CodeableConcept');
 const Period = require('../observation/Period');
 const Annotation = require('../observation/Annotation');
-const Meta = require('../observation/Meta');
+const Meta = require('../observation/meta');
 const ProcedureSchema = new Schema(
   {
     id: {
@@ -194,4 +194,4 @@ const ProcedureSchema = new Schema(
   },
 });
 
-module.exports = model('Procedure', ProcedureSchema);
+module.exports = model('procedure', ProcedureSchema);
