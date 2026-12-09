@@ -1,3 +1,4 @@
+/* BioFASS RNDS - tema escuro integral | substitui o styles.css atual */
 * {
   margin: 0;
   padding: 0;
@@ -6,19 +7,22 @@
 }
 
 body {
-  background: linear-gradient(135deg, #285914, rgb(152, 252, 132));
+  background: radial-gradient(ellipse at top, #1b3329 0%, #101a17 48%, #0c1210 100%);
   background-attachment: fixed;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  color: #edf4f0;
+  color-scheme: dark;
 }
 
 .container {
-  background: rgba(252, 252, 255, 0.4);
+  background: #18231f;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
+  border: 1px solid #34473e;
   border-radius: .5rem;
   padding: 1rem;
 }
@@ -41,11 +45,11 @@ body {
   font-size: 2rem;
   text-align: center;
   margin-bottom: 2rem;
-  color: black;
+  color: #edf4f0;
 }
 
 .card {
-  background: rgba(252, 252, 255, 0.4);
+  background: #18231f;
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -54,8 +58,8 @@ body {
 
 .card h2 {
   margin-bottom: 1rem;
-  color: #111827;
-  border-bottom: 1px solid rgba(252, 252, 255, 0.8);
+  color: #edf4f0;
+  border-bottom: 1px solid #34473e;
   padding-bottom: 0.5rem;
 }
 
@@ -67,49 +71,47 @@ body {
 
 .btn {
   padding: 0.75rem 1.2rem;
-  background: #e5e7eb;
+  background: #26372e;
   border: none;
   border-radius: 8px;
   text-decoration: none;
-  color: #111827;
+  color: #edf4f0;
   font-weight: 500;
   transition: background 0.3s;
 }
 
 .btn:hover {
-  background: #d1d5db;
+  background: #34483d;
 }
 
 .btn.primary {
-  background: #048308;
+  background: #19633d;
   color: white;
 }
 
 .btn.primary:hover {
-  background: #4deb25;
+  background: #23764b;
 }
 
 .btn.disabled {
-  background: #ccc;
-  color: gray;
+  background: #252f2a;
+  color: #71857a;
 
-  &:hover {
-    background: #ccc;
-  }
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* FORMULÁRIOS */
 
 .form-container {
-  width: 24rem;
-  overflow: hidden;
+  width: min(24rem, 100%);
   gap: 1rem;
 }
 
 .logo {
   width: 20%;
   height: auto;
-  background: #14592c;
+  background: #185638;
   border-radius: 10%;
   padding: 1rem;
   display: inline-block;
@@ -119,15 +121,15 @@ body {
 
 .form-container>span {
   font-size: 1.875rem;
-  color: #141516
+  color: #edf4f0
 }
 
 .form-container input[type="submit"] {
-  background: #145928;
-  color: #FFFFFF;
+  background: #19633d;
+  color: #ffffff;
   text-transform: uppercase;
   border-radius: 0.5rem;
-  border: 1px solid gray;
+  border: 1px solid #52685b;
   outline: none;
   padding: 1rem;
   width: 100%;
@@ -135,25 +137,24 @@ body {
 }
 
 .form-container input[type="submit"]:hover {
-  background: gold;
-  color: black;
+  background: #23764b;
+  color: #edf4f0;
   transition: 0.2s;
 }
 
-.form-input {}
-
 .form-input label {
   font-size: 15px;
-  font-weight: 100;
+  font-weight: 500;
 }
 
 .form-input input {
-  background: rgba(255, 255, 255, 0.7);
+  background: #111b17;
+  color: #edf4f0;
   -webkit-appearance: none;
   appearance: none;
   border-radius: 0.5rem;
   margin-bottom: 1rem;
-  border: 1px solid gray;
+  border: 1px solid #52685b;
   padding: 1rem;
   width: 100%;
   outline: none;
@@ -161,30 +162,30 @@ body {
 }
 
 .form-input input:focus {
-  background: rgba(255, 255, 255, 1);
-  border: 1px solid #195914;
+  background: #101a16;
+  border: 1px solid #6ee7a0;
   transition: 0.2s;
 }
 
 .form-input select {
-  background: rgba(255, 255, 255, 0.7);
-  -webkit-appearance: none;
-  appearance: none;
+  background: #111b17;
+  color: #edf4f0;
+  -webkit-appearance: auto;
+  appearance: auto;
   border-radius: 0.5rem;
   margin-bottom: 1rem;
-  border: 1px solid gray;
+  border: 1px solid #52685b;
   padding: 1rem;
   width: 100%;
   outline: none;
   transition: 0.3s;
   font-size: 1rem;
-  color: #141516;
   cursor: pointer;
 }
 
 .form-input select:focus {
-  background: rgba(255, 255, 255, 1);
-  border: 1px solid #155914;
+  background: #101a16;
+  border: 1px solid #6ee7a0;
   transition: 0.2s;
 }
 
@@ -193,14 +194,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.1);
+  background: #192620;
   padding: 1.5rem;
   border-radius: 0.75rem;
 }
 
 .auth-form h1 {
   font-size: 1.25rem;
-  color: #111827;
+  color: #edf4f0;
   text-align: center;
   margin-bottom: 1rem;
 }
@@ -212,15 +213,926 @@ body {
 }
 
 .scope-list li {
-  background: rgba(255, 255, 255, 0.5);
-  border-left: 4px solid #143d59;
+  background: #202e27;
+  border-left: 4px solid #60a5fa;
   padding: 0.75rem;
   margin-bottom: 0.5rem;
   border-radius: 0.25rem;
   font-size: 0.95rem;
-  color: #111827;
+  color: #edf4f0;
 }
 
 .scope-list li strong {
-  color: #145917;
+  color: #8de8b4;
+}
+
+
+/* Acessibilidade das telas de cadastro, login e consentimento. */
+body:not(.docs-body) a:not(.btn) {
+  color: #8de8b4;
+}
+
+body:not(.docs-body) input::placeholder {
+  color: #9aafa3;
+  opacity: 1;
+}
+
+body:not(.docs-body) :is(a, button, input, select):focus-visible {
+  outline: 2px solid #8de8b4;
+  outline-offset: 3px;
+}
+
+.form-container input[type="submit"] {
+  cursor: pointer;
+}
+
+.form-input select option {
+  background: #111b17;
+  color: #edf4f0;
+}
+
+/* DOCUMENTACAO / DASHBOARD */
+body.docs-body {
+  --green: #81e6ad;
+  --ink: #e9f1ec;
+  --muted: #b2c4b9;
+  --line: #35473d;
+  --surface: #18241e;
+  --surface-raised: #22312a;
+  --canvas: #101815;
+  --code-bg: #0c1410;
+  --button-bg: #19633d;
+  display: block;
+  padding: 0;
+  height: auto;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 16px/1.65 'Segoe UI', system-ui, sans-serif;
+  overflow-wrap: anywhere
+}
+
+.docs-body * {
+  box-sizing: border-box
+}
+
+.docs-body [hidden] {
+  display: none !important
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1600px;
+  margin: auto;
+  min-height: 100vh
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  background: #131e18;
+  border-right: 1px solid var(--line);
+  padding: 28px 20px
+}
+
+.docs-brand {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+  text-decoration: none
+}
+
+.docs-brand span {
+  font-size: 14px
+}
+
+.docs-sidebar p {
+  color: var(--muted);
+  font-size: 13px
+}
+
+.docs-sidebar nav {
+  display: grid;
+  gap: 3px;
+  margin-top: 24px
+}
+
+.docs-sidebar nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px
+}
+
+.docs-sidebar nav a:hover {
+  background: #263b30;
+  color: var(--green)
+}
+
+.docs-nav-label {
+  margin: 16px 10px 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em
+}
+
+.docs-main {
+  min-width: 0;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 64px)
+}
+
+.docs-main section {
+  margin: 48px 0;
+  scroll-margin-top: 20px
+}
+
+.docs-main h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 16px 0
+}
+
+.docs-main h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin-bottom: 12px
+}
+
+.docs-main h3 {
+  font-size: 20px;
+  margin-bottom: 8px
+}
+
+.docs-main h4 {
+  margin: 16px 0 6px
+}
+
+.docs-main p {
+  margin: 10px 0 16px
+}
+
+.docs-hero {
+  background: #163c2a;
+  color: #f0faf4;
+  border: 1px solid #386047;
+  border-radius: 18px;
+  padding: clamp(24px, 5vw, 48px)
+}
+
+.docs-hero p {
+  max-width: 680px;
+  color: #d0e5d7
+}
+
+.docs-tag {
+  display: inline-block;
+  background: #233e2f;
+  color: #81e6ad;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700
+}
+
+.docs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--button-bg);
+  color: #f5fff8;
+  text-decoration: none;
+  padding: 10px 17px;
+  border: 1px solid #38805a;
+  border-radius: 8px;
+  font-weight: 600;
+  margin: 4px 0
+}
+
+.docs-btn:hover {
+  background: #23764b
+}
+
+.docs-btn.secondary {
+  background: #18241e;
+  color: var(--green);
+  border-color: #526c5b
+}
+
+.docs-hero .docs-btn:not(.secondary) {
+  background: #9be9b9;
+  color: #10291c;
+  border-color: #9be9b9
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px
+}
+
+.docs-card,
+.docs-step,
+.docs-resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px
+}
+
+.docs-card h3 {
+  margin-top: 12px
+}
+
+.docs-step {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+  scroll-margin-top: 20px
+}
+
+.docs-number {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #233e2f;
+  color: var(--green);
+  border-radius: 10px;
+  font-weight: 800
+}
+
+.docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.docs-body pre {
+  background: var(--code-bg);
+  color: #d7e9df;
+  border: 1px solid #35473d;
+  padding: 16px;
+  border-radius: 8px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.65
+}
+
+.docs-body code,
+.docs-body pre {
+  font-family: Consolas, monospace
+}
+
+.docs-body p code,
+.docs-card code {
+  background: #24362c;
+  padding: 2px 5px;
+  border-radius: 4px
+}
+
+.docs-note {
+  background: #322719;
+  border-left: 4px solid #e5ad55;
+  padding: 14px;
+  margin: 16px 0;
+  color: #ffda97
+}
+
+.docs-shot {
+  border: 1px dashed #52685b;
+  background: #101815;
+  border-radius: 10px;
+  text-align: center;
+  padding: 24px;
+  margin: 20px 0
+}
+
+.docs-shot span {
+  display: block;
+  padding: 28px 0;
+  color: var(--muted)
+}
+
+.docs-shot img {
+  max-width: 100%;
+  height: auto
+}
+
+.docs-shot figcaption,
+.docs-muted {
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.docs-input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #52685b;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--ink);
+  font: inherit;
+  margin: 8px 0
+}
+
+.docs-code button {
+  background: #24362c;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--green);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px
+}
+
+.docs-resource {
+  margin: 16px 0;
+  scroll-margin-top: 20px
+}
+
+.docs-operation {
+  border-top: 1px solid var(--line)
+}
+
+.docs-operation summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  padding: 14px 0
+}
+
+.docs-operation summary:after {
+  content: '+';
+  margin-left: auto;
+  font-size: 20px
+}
+
+.docs-operation[open] summary:after {
+  content: '−'
+}
+
+.docs-operation summary>span:last-of-type {
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.docs-method {
+  min-width: 70px;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 8px
+}
+
+.docs-method.get {
+  background: #20354f;
+  color: #a7ceff
+}
+
+.docs-method.post {
+  background: #193c2a;
+  color: #81e6ad
+}
+
+.docs-method.put {
+  background: #41311d;
+  color: #ffcf87
+}
+
+.docs-method.patch {
+  background: #38294e;
+  color: #d7baff
+}
+
+.docs-method.delete {
+  background: #43272c;
+  color: #ffb0b4
+}
+
+.docs-operation-body {
+  padding: 0 0 18px
+}
+
+.docs-body a:focus-visible,
+.docs-body button:focus-visible,
+.docs-body summary:focus-visible,
+.docs-body input:focus-visible {
+  outline: 3px solid #81e6ad;
+  outline-offset: 3px
+}
+
+.docs-skip {
+  position: absolute;
+  left: -9999px
+}
+
+.docs-skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 10;
+  background: var(--surface);
+  color: var(--green);
+  padding: 12px
+}
+
+.docs-main footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 13px
+}
+
+
+/* Contraste, legibilidade e estados interativos da documentacao. */
+.docs-body a:not(.docs-btn):not(.docs-brand):not(.docs-sidebar nav a) {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+.docs-body label {
+  font-weight: 600;
+}
+
+.docs-body h1,
+.docs-body h2,
+.docs-body h3,
+.docs-body h4 {
+  color: inherit;
+}
+
+.docs-main>section>p,
+.docs-step p,
+.docs-card p,
+.docs-operation-body p {
+  color: #c8d8ce;
+}
+
+.docs-hero h1 {
+  letter-spacing: -.035em;
+}
+
+.docs-main h2 {
+  letter-spacing: -.02em;
+}
+
+.docs-body .docs-input::placeholder {
+  color: #9aafa3;
+  opacity: 1;
+}
+
+.docs-body .docs-input:focus {
+  border-color: var(--green);
+}
+
+.docs-btn,
+.docs-code button,
+.docs-sidebar nav a,
+.docs-operation summary {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.docs-btn.secondary:hover {
+  background: #2a4033;
+  border-color: #81e6ad;
+}
+
+.docs-hero .docs-btn:not(.secondary):hover {
+  background: #baf4d0;
+}
+
+.docs-code button:hover {
+  background: #304c3b;
+  border-color: #81e6ad;
+}
+
+.docs-operation summary {
+  border-radius: 6px;
+  padding: 14px 8px;
+}
+
+.docs-operation summary:hover,
+.docs-operation[open] summary {
+  background: #22332a;
+}
+
+.docs-operation summary::after {
+  color: var(--green);
+}
+
+.docs-operation summary>code {
+  color: #eff8f2;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.docs-operation summary>span:last-of-type {
+  flex: 1 1 175px;
+}
+
+.docs-operation-body {
+  padding: 4px 8px 18px;
+}
+
+.docs-body p code,
+.docs-card code {
+  color: #a4edc1;
+}
+
+.docs-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.docs-body pre,
+.docs-body code {
+  font-family: Consolas, 'Cascadia Code', monospace;
+}
+
+.docs-body pre {
+  tab-size: 2;
+}
+
+.docs-shot img {
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 6px;
+}
+
+.docs-body ::selection {
+  background: #9be9b9;
+  color: #10291c;
+}
+
+.docs-sidebar {
+  scrollbar-color: #52685b #131e18;
+}
+
+.docs-method.get {
+  border: 1px solid #38587e;
+}
+
+.docs-method.post {
+  border: 1px solid #35654a;
+}
+
+.docs-method.put {
+  border: 1px solid #77572f;
+}
+
+.docs-method.patch {
+  border: 1px solid #655080;
+}
+
+.docs-method.delete {
+  border: 1px solid #78454d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .docs-body *,
+  body:not(.docs-body) * {
+    transition: none !important;
+  }
+}
+
+@media(max-width:800px) {
+  .docs-layout {
+    grid-template-columns: 1fr
+  }
+
+  .docs-sidebar {
+    position: static;
+    height: auto;
+    padding: 16px
+  }
+
+  .docs-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 12px
+  }
+
+  .docs-nav-label {
+    width: 100%
+  }
+
+  .docs-main {
+    padding: 20px 16px
+  }
+
+  .docs-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:480px) {
+  .docs-step {
+    grid-template-columns: 1fr;
+    padding: 16px
+  }
+
+  .docs-card,
+  .docs-resource {
+    padding: 16px
+  }
+
+  .docs-operation summary>span:last-of-type {
+    width: 100%;
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  .docs-hero .docs-btn,
+  .docs-actions .docs-btn {
+    width: 100%;
+  }
+
+  .docs-body pre {
+    font-size: 12px;
+    padding: 12px;
+  }
+}
+
+.docs-card {
+  background: radial-gradient(ellipse at 90% 0%,
+      #ffffff 0%,
+      #e2e8f0 40%,
+      #b8c6d4 100%);
+
+  color: #18232e;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  padding: 24px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.docs-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.docs-card h3 {
+  color: #172b36;
+}
+
+.docs-card p,
+.docs-card .docs-muted {
+  color: #405363;
+}
+
+.docs-card code {
+  background: rgba(23, 43, 54, 0.08);
+  color: #234b40;
+}
+
+.docs-card .docs-tag {
+  background: rgba(22, 101, 52, 0.12);
+  color: #166534;
+}
+
+/* BioFASS RNDS - cadastro, login e consentimento responsivos.
+   Acrescentar ao final de styles.css (tema escuro). */
+
+/* Centraliza telas curtas sem cortar o topo das telas longas. */
+body:not(.docs-body) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(16px, 4vw, 40px) 16px;
+  overflow-y: auto;
+}
+
+body:not(.docs-body)>.form-container {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  margin: auto 0;
+  padding: clamp(20px, 4vw, 36px);
+  gap: 20px;
+  border-radius: 16px;
+}
+
+/* Login e outros formularios curtos conservam uma largura compacta.
+   Em navegadores sem :has(), a largura de 720px continua utilizavel. */
+@supports selector(:has(*)) {
+  body:not(.docs-body)>.form-container:not(:has(> form[action="signup"], > .auth-form)) {
+    max-width: 440px;
+  }
+
+  body:not(.docs-body)>.form-container:has(> .auth-form) {
+    max-width: 680px;
+  }
+}
+
+.form-container>.logo {
+  width: 76px;
+  max-width: 100%;
+  height: auto;
+  padding: 10px;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.form-container>span {
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  color: #edf4f0;
+  overflow-wrap: anywhere;
+}
+
+.form-container>form {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.form-container .form-input {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0 0 16px;
+}
+
+.form-container .form-input label {
+  color: #dce9e1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.form-container .form-input :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 11px 13px;
+  font-size: 1rem;
+  line-height: 1.4;
+  border: 1px solid #60786b;
+  border-radius: 8px;
+  background: #111b17;
+  color: #edf4f0;
+  color-scheme: dark;
+}
+
+.form-container .form-input input[type="date"],
+.form-container .form-input select {
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
+.form-container .form-input :is(input, select):focus {
+  border-color: #81e6ad;
+  background: #101a16;
+}
+
+/* Cadastro: ordem original dos campos, em duas colunas no desktop. */
+.form-container>form[action="signup"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.form-container>form[action="signup"] .form-input {
+  margin: 0;
+}
+
+.form-container>form[action="signup"]>input[type="submit"] {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+/* Consentimento: lista inteira visivel com rolagem da pagina, se preciso. */
+.form-container>.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: left;
+  color: #c8d8ce;
+}
+
+/* Abrange tambem a lista interna presente no auth.ejs atual. */
+.auth-form ul,
+.auth-form .scope-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.auth-form ul li {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  background: #202e27;
+  color: #edf4f0;
+  border: 1px solid #35473d;
+  border-left: 3px solid #81e6ad;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-form ul li strong {
+  color: #9be9b9;
+  font-weight: 700;
+}
+
+.form-container input[type="submit"] {
+  min-height: 48px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #81e6ad;
+  border-radius: 8px;
+  background: #9be9b9;
+  color: #10291c;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.form-container input[type="submit"]:hover {
+  background: #baf4d0;
+  color: #10291c;
+}
+
+@media (max-width: 600px) {
+  .form-container>form[action="signup"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  body:not(.docs-body)>.form-container {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .form-container>.logo {
+    width: 64px;
+  }
+
+  .auth-form ul li {
+    padding: 10px 12px;
+  }
 }

@@ -1,36 +1,1128 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 <%- include('partials/head') %>
 
-    <body>
-        <div class="container dashboard">
-            <header>
-                <h1>Dashboard</h1>
-            </header>
+    <body class="docs-body">
 
-            <section class="card">
-                <h2>Autenticação</h2>
-                <div class="button-group">
-                    <a class="btn primary"
-                        href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=patient%2F*.rs&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login</a>
-                    <a class="btn primary"
-                        href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&aud=asd&scope=user%2F*.crudsh&state=asd&token_endpoint=%2Fauth%2Ftoken&client_id=neofass">Login
-                        (Profissional de Saúde)</a>
-                    <a class="btn" href="auth/signup">Registrar usuários</a>
-                    <a class="btn" href="auth/device">Registrar dispositivos</a>
-                    <a class="btn disabled" href="#">Gerenciar usuários</a>
-                    <a class="btn disabled" href="#">Gerenciar dispositivos</a>
-                </div>
-            </section>
-
-            <section class="card">
-                <h2>Recursos FHIR</h2>
-                <div class="button-group">
-                    <a class="btn disabled" href="#">Pacientes</a>
-                    <a class="btn disabled" href="#">Médicos</a>
-                    <a class="btn disabled" href="#">Biossinais</a>
-                </div>
-            </section>
+        <a class="docs-skip" href="#main">Pular para conteúdo</a>
+        <div class="docs-layout">
+            <aside class="docs-sidebar"><a class="docs-brand" href="#overview">NeoFass <span>RNDS</span></a>
+                <p>Documentação da API</p>
+                <nav aria-label="Documentação"><a href="#overview">Visão geral</a><a href="#access">Controle de
+                        acesso</a><a href="#start">Primeiros passos</a><a href="#register">01 · Cadastro</a><a
+                        href="#login">02 · Login e
+                        consentimento</a><a href="#token">03 · Token de acesso</a><a href="#request">04 · Requisição
+                        autenticada</a><a href="#device">05 · Registro de dispositivos</a>
+                    <p class="docs-nav-label">FHIR Resources</p><a href="#auth-endpoint">Authentication</a><a
+                        href="#resource-Observation">Observation</a><a href="#resource-Patient">Patient</a><a
+                        href="#resource-Procedure">Procedure</a><a href="#resource-Composition">Composition</a><a
+                        href="#resource-Location">Location</a><a href="#resource-Encounter">Encounter</a><a
+                        href="#resource-Condition">Condition</a><a href="#resource-Practitioner">Practitioner</a><a
+                        href="#resource-Bundle">Bundle</a><a href="#devices">Dispositivos</a>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main">
+                <header id="overview" class="docs-hero"><span class="docs-tag">REST API · SMART on FHIR</span>
+                    <h1>NeoFass RNDS API</h1>
+                    <p>Integre aplicações de saúde à API FHIR do NeoFass, desenvolvida com foco nas normas da Rede
+                        Nacional de
+                        Dados em Saúde (RNDS) e nas regras de acesso do modelo RAC.</p><a class="docs-btn"
+                        href="#start">Começar
+                        integração</a> <a class="docs-btn secondary" href="#resources">Explorar recursos</a>
+                </header>
+                <section id="access">
+                    <h2>Controle de acesso</h2>
+                    <p>O perfil escolhido no cadastro determina as operações permitidas. O consentimento não elimina as
+                        restrições
+                        de acesso aos recursos.</p>
+                    <div class="docs-grid">
+                        <article class="docs-card"><span class="docs-tag">Patient</span>
+                            <h3>Paciente</h3>
+                            <p>Somente leitura dos recursos em que é referenciado.</p><code>patient/*.rs</code>
+                        </article>
+                        <article class="docs-card"><span class="docs-tag">Practitioner</span>
+                            <h3>Profissional de saúde</h3>
+                            <p>Pode criar todos os tipos de recursos disponibilizados e ler, alterar ou excluir aqueles
+                                em que é
+                                referenciado.</p><code>user/*.crudsh</code>
+                        </article>
+                    </div>
+                </section>
+                <section id="start">
+                    <h2>Primeiros passos</h2>
+                    <p>Você precisará de uma conta e de um cliente HTTP, como Postman ou Insomnia.</p>
+                    <article id="register" class="docs-step"><span class="docs-number">01</span>
+                        <div>
+                            <h3>Crie sua conta</h3>
+                            <p>Preencha o formulário de cadastro e, ao final, selecione Patient ou Practitioner de
+                                acordo com o acesso
+                                desejado.</p><a class="docs-btn" href="auth/signup">Criar conta</a>
+                        </div>
+                    </article>
+                    <article id="login" class="docs-step"><span class="docs-number">02</span>
+                        <div>
+                            <h3>Faça login e autorize o acesso</h3>
+                            <p>Escolha o login correspondente ao seu perfil, autentique-se e conceda as permissões
+                                solicitadas. Após o
+                                redirecionamento, copie somente o valor do parâmetro <code>code</code> na URL.</p>
+                            <div class="docs-actions"><a class="docs-btn"
+                                    href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&amp;aud=asd&amp;scope=patient%2F*.rs&amp;state=asd&amp;token_endpoint=%2Fauth%2Ftoken&amp;client_id=neofass">Login
+                                    Patient</a><a class="docs-btn secondary"
+                                    href="auth/register?redirect_uri=%2Fbiofass-rnds%2Fapi-docs&amp;aud=asd&amp;scope=user%2F*.crudsh&amp;state=asd&amp;token_endpoint=%2Fauth%2Ftoken&amp;client_id=neofass">Login
+                                    Practitioner</a></div>
+                            <pre><code>/biofass-rnds/api-docs?code=SEU_CODE&amp;state=...</code></pre>
+                            <div class="docs-note">O código de autorização expira em <strong>90 segundos</strong>. Se
+                                expirar, refaça
+                                o login e a autorização.</div>
+                            <figure class="docs-shot">
+                                <img src="/biofass-rnds/img/auth-code.png" alt="Parâmetro code na barra de endereço">
+                                <figcaption>Figura 1 — Localização do parâmetro code na URL.</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                    <article id="token" class="docs-step"><span class="docs-number">03</span>
+                        <div>
+                            <h3>Troque o código pelo token de acesso</h3>
+                            <p>No Postman ou Insomnia, crie uma requisição POST para o endpoint abaixo. Se estiver
+                                executando
+                                localmente, substitua a origem pela URL e porta do seu servidor.</p><label
+                                for="base-url">URL base da
+                                API (editável)</label><input id="base-url" class="docs-input"
+                                value="https://if4health.charqueadas.ifsul.edu.br/biofass-rnds" spellcheck="false">
+                            <p class="docs-muted">Exemplo local: http://localhost:3000/biofass-rnds (ajuste a porta e o
+                                prefixo
+                                conforme sua configuração).</p>
+                            <div class="docs-code"><button type="button" data-copy="token-url">Copiar URL</button>
+                                <pre
+                                    id="token-url">https://if4health.charqueadas.ifsul.edu.br/biofass-rnds/auth/token</pre>
+                            </div>
+                            <p>Na aba Body, selecione JSON e envie o conteúdo abaixo, substituindo SEU_CODE pelo código
+                                obtido no
+                                passo anterior. Utilize Content-Type: application/json.</p>
+                            <div class="docs-code"><button type="button" data-copy="token-body">Copiar JSON</button>
+                                <pre id="token-body"><code>{
+  "grant_type": "authorization_code",
+  "code": "SEU_CODE",
+  "redirect_uri": "/biofass-rnds/api-docs",
+  "client_id": "neofass"
+}</code></pre>
+                            </div>
+                            <p>Na resposta, copie o valor de <code>access_token</code>. O token expira em <strong>60
+                                    minutos</strong>.
+                            </p>
+                            <figure class="docs-shot">
+                                <img src="/biofass-rnds/img/token-request.png"
+                                    alt="Requisição de troca do código pelo token">
+                                <figcaption>Figura 2 — Requisição POST e resposta com o token.</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                    <article id="request" class="docs-step"><span class="docs-number">04</span>
+                        <div>
+                            <h3>Realize uma requisição autenticada</h3>
+                            <p>No Postman ou Insomnia, escolha um endpoint na referência abaixo. Na aba Authorization
+                                (ou Auth),
+                                selecione Bearer Token e cole o token recebido, sem adicionar manualmente o prefixo
+                                Bearer.</p>
+                            <pre><code>Authorization: Bearer SEU_ACCESS_TOKEN</code></pre>
+                            <p>Para requisições com corpo, consulte o exemplo do endpoint e configure o Content-Type
+                                correspondente.
+                                Para JSON Patch, utilize application/json-patch+json se suportado pelo servidor.</p>
+                            <figure class="docs-shot">
+                                <img src="/biofass-rnds/img/bearer-token.png"
+                                    alt="Aba Authorization com Bearer Token selecionado">
+                                <figcaption>Figura 3 — Configuração do Bearer Token no cliente HTTP.</figcaption>
+                            </figure>
+                            <div class="docs-note">Não compartilhe códigos ou tokens. Utilize dados fictícios nos
+                                exemplos e nas
+                                capturas de tela.</div>
+                        </div>
+                    </article>
+                </section>
+                <section id="resources">
+                    <h2>FHIR Resources</h2>
+                    <p>Selecione um recurso e expanda uma operação para consultar seu endpoint e os exemplos de
+                        requisição e
+                        resposta.</p><label for="resource-search">Buscar recursos ou endpoints</label><input
+                        class="docs-input" id="resource-search" type="search"
+                        placeholder="Ex.: Observation, PATCH, Patient">
+                    <p id="no-results" hidden>Nenhum endpoint encontrado.</p>
+                    <article class="docs-resource" id="auth-endpoint">
+                        <h3>Authentication</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/auth/token</code><span>Exchange
+                                    authorization
+                                    code for access token</span></summary>
+                            <div class="docs-operation-body"><a href="#token">Ver exemplo completo de autenticação</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Observation">
+                        <h3>Observation</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Observation</code><span>Create
+                                    Observation
+                                    resource</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Observation">/Observation</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Observation",
+    "id": "glicemia-capilar-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRMedidaObservada"
+        ]
+    },
+    "status": "final",
+    "effectiveDateTime": "2026-10-30T09:00:00-03:00",
+    "code": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTabelaSUS",
+                "code": "0214010015",
+                "display": "GLICEMIA CAPILAR"
+            }
+        ],
+        "text": "Glicemia Capilar"
+    },
+    "valueQuantity": {
+        "value": 118,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+    },
+    "bodySite": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRLocalAfericao",
+                "code": "9",
+                "display": "Dedo da mão"
+            }
+        ]
+    },
+    "method": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRPosicaoIndividuo",
+                "code": "2",
+                "display": "Sentado"
+            }
+        ]
+    }
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method get">GET</span><code>/Observation/{id}/data/{minute}</code><span>Read
+                                    Observation samples by minute</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint"
+                                    data-path="/Observation/{id}/data/{minute}">/Observation/{id}/data/{minute}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method get">GET</span><code>/Observation/{id}/data/{start}/{end}</code><span>Read
+                                    Observation
+                                    samples by interval</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint"
+                                    data-path="/Observation/{id}/data/{start}/{end}">/Observation/{id}/data/{start}/{end}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Observation/{id}</code><span>Read
+                                    Observation
+                                    resource</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Observation/{id}">/Observation/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method patch">PATCH</span><code>/Observation/{id}</code><span>Update
+                                    Observation
+                                    samples using JSON Patch</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Observation/{id}">/Observation/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Observation/{id}</code><span>Update
+                                    Observation
+                                    resource</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Observation/{id}">/Observation/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Observation/{id}</code><span>Delete
+                                    Observation
+                                    resource</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Observation/{id}">/Observation/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Patient">
+                        <h3>Patient</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Patient</code><span>Create
+                                    Patient</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Patient">/Patient</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+  "resourceType": "Patient",
+  "meta": {
+    "profile": [
+      "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "TAX"
+          }
+        ]
+      },
+      "value": "52998224725"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Silva",
+      "given": [
+        "Joao",
+        "Carlos"
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "51999999999",
+      "use": "mobile"
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1980-05-15",
+  "extension": [
+    {
+      "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRPais-1.0",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "ttps://rnds-fhir.saude.gov.br/CodeSystem/BRPais",
+            "code": "10"
+          }
+        ]
+      }
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "type": "physical",
+      "line": [
+        "Rua das Flores",
+        "123",
+        "Centro"
+      ],
+      "city": "Charqueadas",
+      "state": "RS",
+      "postalCode": "96745-000"
+    }
+  ]
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Patient/{id}</code><span>Read
+                                    Patient</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Patient/{id}">/Patient/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Patient/{id}</code><span>Update
+                                    Patient</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Patient/{id}">/Patient/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Patient/{id}</code><span>Delete
+                                    Patient</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Patient/{id}">/Patient/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Procedure">
+                        <h3>Procedure</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Procedure</code><span>Create
+                                    Procedure</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Procedure">/Procedure</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Procedure",
+    "id": "procedimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRProcedimentoRealizado-1.0"
+        ]
+    },
+    "identifier": [
+        {
+            "type": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoIdentificador",
+                        "code": "AUTH"
+                    }
+                ]
+            },
+            "value": "462921313170263"
+        }
+    ],
+    "status": "completed",
+    "code": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTabelaSUS",
+                "code": "0301010064"
+            }
+        ]
+    },
+    "performedDateTime": "2026-10-30",
+    "performer": [
+        {
+            "function": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCBO",
+                        "code": "223505"
+                    }
+                ]
+            },
+            "actor": {
+                "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRLotacaoProfissional-1.0",
+                    "value": "815113499149874-3191384"
+                }
+            },
+            "onBehalfOf": {
+                "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                    "value": "7320795"
+                }
+            },
+            "extension": [
+                {
+                    "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIdentificacaoEquipe-1.0",
+                    "valueInteger": 2
+                }
+            ]
+        }
+    ],
+    "extension": [
+        {
+            "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRQuantidade-1.0",
+            "valuePositiveInt": 23
+        }
+    ]
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Procedure/{id}</code><span>Read
+                                    Procedure</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Procedure/{id}">/Procedure/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Procedure/{id}</code><span>Update
+                                    Procedure</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Procedure/{id}">/Procedure/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Procedure/{id}</code><span>Delete
+                                    Procedure</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Procedure/{id}">/Procedure/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Composition">
+                        <h3>Composition</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Composition</code><span>Create
+                                    Composition</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Composition">/Composition</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Composition",
+    "id": "registro-atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRRegistroAtendimentoClinico"
+        ]
+    },
+    "status": "final",
+    "type": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoDocumento",
+                "code": "RAC"
+            }
+        ],
+        "display": "Registro de Atendimento Clínico"
+    },
+    "category": [
+        {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRModalidadeAssistencial",
+                    "code": "01",
+                    "display": "Atenção Básica"
+                }
+            ]
+        }
+    ],
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "date": "2026-10-30T09:00:00-03:00",
+    "author": [
+        {
+            "identifier": {
+                "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                "value": "7320795"
+            }
+        }
+    ],
+    "title": "Registro de atendimento clínico",
+    "section": [
+        {
+            "title": "Atendimento",
+            "entry": [
+                {
+                    "reference": "Encounter/atendimento-001"
+                }
+            ]
+        },
+        {
+            "title": "Diagnóstico",
+            "entry": [
+                {
+                    "reference": "Condition/diagnostico-001"
+                }
+            ]
+        },
+        {
+            "title": "Procedimentos realizados",
+            "entry": [
+                {
+                    "reference": "Procedure/procedimento-001"
+                }
+            ]
+        },
+        {
+            "title": "Medidas observadas",
+            "entry": [
+                {
+                    "reference": "Observation/glicemia-capilar-001"
+                },
+                {
+                    "reference": "Observation/pressao-arterial-sistolica-001"
+                },
+                {
+                    "reference": "Observation/pressao-arterial-diastolica-001"
+                }
+            ]
+        }
+    ]
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Composition/{id}</code><span>Read
+                                    Composition</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Composition/{id}">/Composition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Composition/{id}</code><span>Update
+                                    Composition</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Composition/{id}">/Composition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Composition/{id}</code><span>Delete
+                                    Composition</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Composition/{id}">/Composition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Location">
+                        <h3>Location</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Location</code><span>Create
+                                    Location</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Location">/Location</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Location",
+    "id": "local-atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRLocalAtendimento-1.0"
+        ]
+    },
+    "status": "active",
+    "name": " Estabelecimento de saúde",
+    "mode": "kind"
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Location/{id}</code><span>Read
+                                    Location</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Location/{id}">/Location/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Location/{id}</code><span>Update
+                                    Location</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Location/{id}">/Location/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Location/{id}</code><span>Delete
+                                    Location</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Location/{id}">/Location/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Encounter">
+                        <h3>Encounter</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Encounter</code><span>Create
+                                    Encounter</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Encounter">/Encounter</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Encounter",
+    "id": "atendimento-001",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRContatoAssistencial-1.0"
+        ]
+    },
+    "status": "finished",
+    "class": {
+        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRModalidadeAssistencial",
+        "code": "01",
+        "display": "Atenção Básica"
+    },
+    "priority": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCaraterAtendimento",
+                "code": "01",
+                "display": "Eletivo"
+            }
+        ]
+    },
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "period": {
+        "start": "2026-10-30T09:00:00-03:00",
+        "end": "2026-10-30T09:30:00-03:00"
+    },
+    "diagnosis": [
+        {
+            "condition": {
+                "reference": "Condition/diagnostico-001"
+            },
+            "use": {
+                "coding": [
+                    {
+                        "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRProblemaDiagnostico",
+                        "code": "O24.3",
+                        "display": "Diabetes mellitus pré-existente, não especificado"
+                    }
+                ]
+            },
+            "rank": 1
+        }
+    ],
+    "hospitalization": {
+        "admitSource": {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRProcedencia",
+                    "code": "99",
+                    "display": "Informação ausente no modelo de origem"
+                }
+            ]
+        },
+        "dischargeDisposition": {
+            "coding": [
+                {
+                    "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRMotivoDesfecho",
+                    "code": "03",
+                    "display": "encaminhamento"
+                }
+            ]
+        }
+    },
+    "serviceProvider": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+            "value": "7320795"
+        }
+    }
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Encounter/{id}</code><span>Read
+                                    Encounter</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Encounter/{id}">/Encounter/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Encounter/{id}</code><span>Update
+                                    Encounter</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Encounter/{id}">/Encounter/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Encounter/{id}</code><span>Delete
+                                    Encounter</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Encounter/{id}">/Encounter/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Condition">
+                        <h3>Condition</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Condition</code><span>Create
+                                    Condition</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Condition">/Condition</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+    "resourceType": "Condition",
+    "meta": {
+        "profile": [
+            "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRProblemaDiagnostico"
+        ]
+    },
+    "clinicalStatus": {
+        "coding": [
+            {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+            }
+        ]
+    },
+    "category": [
+        {
+            "coding": [
+                {
+                    "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                    "code": "encounter-diagnosis"
+                }
+            ]
+        }
+    ],
+    "code": {
+        "coding": [
+            {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCID10",
+                "code": "E11"
+            }
+        ]
+    },
+    "subject": {
+        "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+            "value": "52998224725"
+        }
+    },
+    "note": [
+        {
+            "text": "Registro de diagnóstico ou problema identificado durante o contato assistencial."
+        }
+    ]
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Condition/{id}</code><span>Read
+                                    Condition</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Condition/{id}">/Condition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Condition/{id}</code><span>Update
+                                    Condition</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Condition/{id}">/Condition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Condition/{id}</code><span>Delete
+                                    Condition</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Condition/{id}">/Condition/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Practitioner">
+                        <h3>Practitioner</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Practitioner</code><span>Create
+                                    Practitioner</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Practitioner">/Practitioner</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>{
+  "resourceType" : "Practitioner",
+  "id" : "example",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">\n      <p>Dr Adam Careful is a Referring Practitioner for Acme Hospital from 1-Jan 2012 to 31-Mar\n        2012</p>\n    </div>"
+  },
+  "identifier" : [{
+    "system" : "http://www.acme.org/practitioners",
+    "value" : "23"
+  }],
+  "active" : true,
+  "name" : [{
+    "family" : "Careful",
+    "given" : ["Adam"],
+    "prefix" : ["Dr"]
+  }],
+  "address" : [{
+    "use" : "home",
+    "line" : ["534 Erewhon St"],
+    "city" : "PleasantVille",
+    "state" : "Vic",
+    "postalCode" : "3999"
+  }],
+  "qualification" : [{
+    "identifier" : [{
+      "system" : "http://example.org/UniversityIdentifier",
+      "value" : "12345"
+    }],
+    "code" : {
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/v2-0360/2.7",
+        "code" : "BS",
+        "display" : "Bachelor of Science"
+      }],
+      "text" : "Bachelor of Science"
+    },
+    "period" : {
+      "start" : "1995"
+    },
+    "issuer" : {
+      "display" : "Example University"
+    }
+  }]
+}</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method get">GET</span><code>/Practitioner/{id}</code><span>Read
+                                    Practitioner</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Practitioner/{id}">/Practitioner/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method put">PUT</span><code>/Practitioner/{id}</code><span>Update
+                                    Practitioner</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Practitioner/{id}">/Practitioner/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                        <details class="docs-operation">
+                            <summary><span
+                                    class="docs-method delete">DELETE</span><code>/Practitioner/{id}</code><span>Delete
+                                    Practitioner</span></summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Practitioner/{id}">/Practitioner/{id}</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="docs-resource" id="resource-Bundle">
+                        <h3>Bundle</h3>
+                        <details class="docs-operation">
+                            <summary><span class="docs-method post">POST</span><code>/Bundle</code><span>Create
+                                    Bundle</span>
+                            </summary>
+                            <div class="docs-operation-body">
+                                <h4>Request URL</h4>
+                                <pre class="docs-endpoint" data-path="/Bundle">/Bundle</pre>
+                                <p>Authorization: Bearer Token. Substitua os parâmetros entre chaves pelos valores
+                                    reais.</p>
+                                <h4>Request example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                                <h4>Response example</h4>
+                                <pre><code>Example coming soon.</code></pre>
+                            </div>
+                        </details>
+                    </article>
+                </section>
+                <article id="device" class="docs-step"><span class="docs-number">05</span>
+                    <div>
+                        <h3>Registro de dispositivos</h3>
+                        <p>O tutorial de registro e integração de dispositivos será disponibilizado em uma próxima
+                            versão da
+                            documentação.</p><a class="docs-btn" href="auth/device">Registrar Dispositivo</a>
+                    </div>
+                </article>
+                <footer>BioFASS RNDS · Documentação para desenvolvedores</footer>
+            </main>
         </div>
+        <script>
+            (() => { const base = document.getElementById('base-url'); function update() { const url = base.value.trim().replace(/\/+$/, ''); document.getElementById('token-url').textContent = url + '/auth/token'; document.querySelectorAll('.docs-endpoint').forEach(el => el.textContent = url + el.dataset.path); } base.addEventListener('input', update); update(); document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent); btn.textContent = 'Copiado!'; } catch { btn.textContent = 'Selecione e copie o texto'; } })); document.getElementById('resource-search').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); let count = 0; document.querySelectorAll('.docs-resource').forEach(group => { let visible = 0; group.querySelectorAll('.docs-operation').forEach(op => { const match = (group.querySelector('h3').textContent + ' ' + op.querySelector('summary').textContent).toLowerCase().includes(q); op.hidden = !match; if (match) visible++; }); group.hidden = !visible; count += visible; }); document.getElementById('no-results').hidden = !!count; }); })();
+        </script>
     </body>
 
 </html>
